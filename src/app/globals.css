@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-clash-display), var(--font-satoshi), sans-serif;
+  --color-brand: #b5ff1e;
+  --color-dark: #000916;
+  --color-dark-card: #011524;
+  --color-dark-blue: #003152;
+  --color-text-primary: #f7f7f7;
+  --color-text-secondary: #cecfd2;
+  --color-text-muted: #c9c9c9;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-dark);
+  color: var(--color-text-primary);
+}
+
+.glow-effect{
+  box-shadow: inset 1.22px 1.13px 4.62px 0 rgba(255, 255, 255, 0.125), inset 2.15px 2px 9.24px 0 rgba(255, 255, 255, 0.125), 0 0 48px -12px rgba(255, 255, 255, 0.149);
+  /*@apply shadow-[inset_1.22px_1.13px_4.62px_0px_rgba(255,255,255,0.125),inset_2.15px_2px_9.24px_0px_rgba(255,255,255,0.125),0px_0px_48px_-12px_rgba(255,255,255,0.149)];*/
+}
+.secondary-glow-effect{
+  @apply shadow-[inset_1.22px_1.13px_4.62px_0#FFFFFF20,inset_2.15px_2px_9.24px_0_#FFFFFF20,0_0_12px_-8px_#A8A8A826,0_0_48px_-12px_#FFFFFF26];
+}
+
+.section-heading{
+  @apply text-[200px] leading-[100%] font-medium uppercase text-white opacity-10 text-center font-[family-name:var(--font-clash-display)] mb-[-48px] !whitespace-nowrap;
+}
+.section-subheading{
+  @apply relative text-[40px] leading-[48px] font-medium uppercase text-white text-center font-[family-name:var(--font-clash-display)];
+}
+.section-heading.is-medium{
+  @apply text-[150px];
+}
+.contact-form label{
+  @apply text-[28px] text-white whitespace-nowrap font-medium;
+}
+.contact-form input, .contact-form select{
+  @apply flex-1 h-[44px] text-center text-2xl bg-transparent border-b border-white pb-3 text-white outline-none focus:border-brand transition-colors placeholder:opacity-20;
 }
